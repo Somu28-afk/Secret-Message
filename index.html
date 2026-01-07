@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Bestie Soniya ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --glass: rgba(255, 255, 255, 0.65);
+            --yes-grad: linear-gradient(45deg, #11998e, #38ef7d);
+            --no-grad: linear-gradient(45deg, #ff416c, #ff4b2b);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #a18cd1;
+            background-image: linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            touch-action: manipulation;
+        }
+
+        /* --- BACKGROUND ANIMATION --- */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.8;
+            animation: blobFloat 10s infinite alternate;
+        }
+        .blob-1 { width: 350px; height: 350px; background: #ff9a9e; top: -10%; left: -10%; }
+        .blob-2 { width: 300px; height: 300px; background: #a18cd1; bottom: -10%; right: -10%; animation-delay: -5s; }
+        
+        @keyframes blobFloat {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(40px, 40px); }
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes shimmerGlass {
+            0% { transform: translateX(-150%) skewX(-20deg); }
+            100% { transform: translateX(200%) skewX(-20deg); }
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* --- GLASS CARD --- */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            padding: 35px 25px;
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            width: 85%;
+            max-width: 360px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            transition: opacity 0.4s ease, visibility 0.4s;
+            overflow: hidden;
+            animation: floatCard 4s ease-in-out infinite;
+        }
+
+        /* Shimmer Effect Overlay */
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.4) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-20deg);
+            pointer-events: none;
+            animation: shimmerGlass 3s infinite linear;
+        }
+
+        .hidden { display: none !important; visibility: hidden; }
+
+        h1 {
+            color: #2d3436;
+            font-size: 2rem;
+            margin: 10px 0;
+            font-family: 'Pacifico', cursive;
+        }
+
+        p { color: #555; font-size: 1.05rem; line-height: 1.5; margin-bottom: 10px; }
+        .sub-text { font-size: 0.9rem; color: #777; font-style: italic; margin-top: 15px; display: block;}
+
+        /* --- BUTTONS --- */
+        .btn-group { display: flex; flex-direction: column; gap: 18px; margin-top: 25px; }
+
+        .btn {
+            padding: 16px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            color: white;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            z-index: 20;
+        }
+
+        /* YES Button Pulse */
+        .btn-yes {
+            background: var(--yes-grad);
+            animation: pulseGlow 2s infinite; 
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(56, 239, 125, 0.7); transform: scale(1); }
+            70% { box-shadow: 0 0 0 15px rgba(56, 239, 125, 0); transform: scale(1.02); }
+            100% { box-shadow: 0 0 0 0 rgba(56, 239, 125, 0); transform: scale(1); }
+        }
+
+        /* NO Button Shake */
+        .btn-no {
+            background: var(--no-grad);
+            z-index: 1000;
+            animation: nervousShake 0.4s infinite; 
+        }
+        @keyframes nervousShake {
+            0% { transform: rotate(0deg); } 25% { transform: rotate(2deg); } 50% { transform: rotate(0deg); } 75% { transform: rotate(-2deg); } 100% { transform: rotate(0deg); }
+        }
+
+        .btn-primary { background: linear-gradient(45deg, #a18cd1, #fbc2eb); transition: transform 0.2s; }
+
+        /* --- ICONS --- */
+        .sticker-icon { font-size: 65px; margin-bottom: 10px; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+
+        .floater {
+            position: absolute;
+            bottom: -10%;
+            font-size: 28px;
+            animation: floatUp 7s linear forwards;
+            opacity: 0.7;
+            z-index: 1;
+        }
+        @keyframes floatUp { to { transform: translateY(-120vh) rotate(360deg); opacity: 0; } }
+
+        /* --- POP ANIMATION --- */
+        @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(0.9); } 100% { transform: scale(1); } }
+        .animate-pop { animation: pop 0.3s ease forwards; }
+
+        /* --- CONFETTI --- */
+        .confetti { position: absolute; width: 10px; height: 10px; animation: fall 3s linear forwards; z-index: 20; }
+        @keyframes fall { to { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="floating-bg" id="bgContainer"></div>
+
+    <div id="page1" class="glass-card">
+        <div class="sticker-icon">👋</div>
+        <h1>Kon Hai be Tu??</h1>
+        <p>Your <strong>Cutu Brother</strong> has a Message for you<br>A Secret Message.</p>
+        <button class="btn btn-primary" onclick="triggerNext(2, this)">Open Message 💌</button>
+    </div>
+
+    <div id="page2" class="glass-card hidden">
+        <div class="sticker-icon">🙊</div>
+        <h1>Fuckk Off</h1>
+        
+        <p>Kya re <strong>Bhikmangya</strong>. <br>Kya Dekh rha idhar??</p>
+        
+        <p>Jaa n be Gandu</p>
+        
+        <p class="sub-text">Secret: Fuck Off</p>
+        
+        <h2>Chli jaa Bhootni</h2>
+        
+        <div class="btn-group">
+            <button class="btn btn-yes" id="yesBtn" onclick="triggerNext(3, this)">Thank You </button>
+            <button class="btn btn-no" id="noBtn">Aisa mt kro yrr</button>
+        </div>
+    </div>
+
+    <div id="page3" class="glass-card hidden">
+        <div class="sticker-icon">🎉</div>
+        <h1>YAYYY!</h1>
+        <p>You are the <strong>Stupidest Sister</strong> in the whole world!</p>
+        <p>Now go to hell</p>
+    </div>
+
+    <script>
+        // 1. Navigation with Pop Effect
+        function triggerNext(pageNumber, btn) {
+            btn.classList.add('animate-pop');
+            setTimeout(() => {
+                document.querySelectorAll('.glass-card').forEach(c => {
+                    c.classList.add('hidden');
+                    c.style.animation = 'none'; // reset anim
+                    c.offsetHeight; /* trigger reflow */
+                    c.style.animation = null; 
+                });
+                document.getElementById('page' + pageNumber).classList.remove('hidden');
+                if(pageNumber === 3) startConfetti();
+            }, 300);
+        }
+
+        // 2. The Runaway Logic
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        let scale = 1;
+
+        function moveButton(e) {
+            if (e.type === 'touchstart') e.preventDefault();
+            
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 20);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 20);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = Math.max(10, x) + 'px';
+            noBtn.style.top = Math.max(10, y) + 'px';
+
+            scale += 0.2;
+            yesBtn.style.transform = `scale(${scale})`;
+        }
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', moveButton);
+
+        // 3. Floating Background Emojis
+        function createEmoji() {
+            const container = document.getElementById('bgContainer');
+            const el = document.createElement('div');
+            const icons = ['🥺', '🌸', '✨', '💖', '🙊', '🦋', '💐', '💌'];
+            el.className = 'floater';
+            el.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (Math.random() * 5 + 8) + 's';
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 13000);
+        }
+        setInterval(createEmoji, 500);
+
+        // 4. Confetti Explosion
+        function startConfetti() {
+            const colors = ['#ff758c', '#a8e063', '#a18cd1', '#ff6a00', '#4facfe'];
+            for(let i=0; i<80; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 5000);
+            }
+        }
+    </script>
+</body>
+</html>
